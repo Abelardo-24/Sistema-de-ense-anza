@@ -117,7 +117,7 @@ nav a:hover {
     color: var(--blanco);
 }
 
-/* Estilo para indicar en qué página estamos actualmente */
+
 nav a[href="lista_de_tareas.html"] {
     background-color: var(--azul-petroleo);
     color: var(--blanco);
@@ -209,15 +209,14 @@ summary {
     cursor: pointer;
     list-style: none;
     display: flex;
-    flex-direction: column; /* Apila el nombre de la materia sobre la tarea */
-    gap: 12px; /* Genera una separación limpia entre ambos */
+    flex-direction: column; 
+    gap: 12px; 
 }
 
 summary::-webkit-details-marker {
     display: none; 
 }
 
-/* 1. Estilo tipo "Badge" para el nombre de la Materia (el primer label) */
 summary label:first-child {
     background-color: var(--blanco-humo);
     color: var(--azul-petroleo);
@@ -226,28 +225,28 @@ summary label:first-child {
     text-transform: uppercase;
     padding: 6px 12px;
     border-radius: 6px;
-    width: max-content; /* Hace que el fondo solo envuelva el texto */
+    width: max-content; 
     letter-spacing: 0.5px;
     border: 1px solid #cbd5e1;
-    cursor: default; /* Indica que es solo informativo, no clickeable */
+    cursor: default; 
 }
 
-/* 2. Estilo para el contenedor del checkbox y la tarea (el segundo label) */
+
 summary label:last-child {
     display: flex;
     align-items: center;
     cursor: pointer;
     width: 100%;
-    padding-left: 4px; /* Alineación sutil hacia la derecha */
+    padding-left: 4px; 
 }
 
 input[type="checkbox"] {
     width: 22px;
     height: 22px;
     margin-right: 15px;
-    accent-color: var(--verde-esmeralda); /* Color institucional al marcar */
+    accent-color: var(--verde-esmeralda); 
     cursor: pointer;
-    flex-shrink: 0; /* Evita que el checkbox se aplaste en móviles */
+    flex-shrink: 0; 
 }
 
 summary strong {
@@ -264,13 +263,13 @@ input[type="checkbox"]:checked + strong {
 
 details p {
     margin: 0;
-    /* Ajustamos el margen izquierdo para que el texto de la descripción quede alineado con el texto del checkbox */
+    
     padding: 0 20px 20px 42px; 
     color: var(--gris-neutro);
     font-size: 15px;
     line-height: 1.6;
 }
-/* Estilos para los botones de entregar tarea */
+
 details button {
     background-color: var(--unisierra-green);
     color: var(--blanco);
@@ -296,6 +295,166 @@ details button:active {
     box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
 }
 
+.mensaje-completado {
+    background-color: var(--blanco);
+    color: var(--unisierra-dark-green);
+    border: 2px solid var(--verde-esmeralda);
+    border-radius: 12px;
+    padding: 30px;
+    text-align: center;
+    font-size: 1.2rem;
+    font-weight: 700;
+    width: 90%;
+    max-width: 900px;
+    margin: 20px auto;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.05);
+}
+
+
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(44, 62, 80, 0.65);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    padding: 20px;
+}
+
+.modal-overlay.ocultar {
+    display: none;
+}
+
+.modal-contenido {
+    background-color: var(--blanco);
+    width: 100%;
+    max-width: 520px;
+    border-radius: 12px;
+    padding: 28px;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
+    border-top: 6px solid var(--unisierra-green);
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+}
+
+.modal-badge {
+    background-color: var(--blanco-humo);
+    color: var(--azul-petroleo);
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    padding: 6px 12px;
+    border-radius: 6px;
+    border: 1px solid #cbd5e1;
+}
+
+.modal-cerrar {
+    background: none;
+    border: none;
+    font-size: 1.6rem;
+    line-height: 1;
+    color: var(--gris-neutro);
+    cursor: pointer;
+}
+
+.modal-cerrar:hover {
+    color: var(--azul-petroleo);
+}
+
+.modal-titulo {
+    margin: 0 0 10px 0;
+    font-size: 1.3rem;
+    color: var(--unisierra-dark-green);
+}
+
+.modal-fecha {
+    margin: 0 0 20px 0;
+    font-size: 0.92rem;
+    color: var(--gris-neutro);
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--blanco-humo);
+}
+
+.modal-fecha strong {
+    background-color: var(--azul-petroleo);
+    color: var(--blanco);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.82rem;
+    margin-left: 4px;
+}
+
+.modal-campo {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 24px;
+}
+
+.modal-campo label {
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--azul-petroleo);
+}
+
+.modal-campo input[type="file"] {
+    padding: 12px;
+    border: 2px dashed #cbd5e1;
+    border-radius: 8px;
+    background-color: #f8fafc;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.modal-error {
+    color: #dc3545;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.modal-acciones {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+.btn-primario,
+.btn-secundario {
+    padding: 10px 22px;
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 6px;
+    cursor: pointer;
+    border: none;
+    font-family: inherit;
+}
+
+.btn-primario {
+    background-color: var(--unisierra-green);
+    color: var(--blanco);
+}
+
+.btn-primario:hover {
+    background-color: var(--unisierra-dark-green);
+}
+
+.btn-secundario {
+    background-color: var(--blanco-humo);
+    color: var(--azul-petroleo);
+}
+
+.btn-secundario:hover {
+    background-color: #cbd5e1;
+}
 @media (max-width: 768px) {
     nav {
         flex-direction: column;
