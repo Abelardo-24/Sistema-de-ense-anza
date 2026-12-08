@@ -2,34 +2,1234 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Materiales - 1.1. Requisitos de Software</title>
+    <!-- Hoja de estilos externa institucional -->
     <link rel="stylesheet" href="CSS/estilos.css">
+    <style>
+        /* ==================== VARIABLES INSTITUCIONALES (RESPALDO Y CONSISTENCIA) ==================== */
+        :root {
+            --azul-petroleo: #2c3e50;
+            --gris-neutro: #6c757d;
+            --verde-esmeralda: #198754;
+            --naranja: #fd7e14;
+            --blanco-humo: #e2e8f0;
+            --blanco: #ffffff;
+            --unisierra-green: #006837;      
+            --unisierra-gold: #d4af37;       
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--blanco-humo);
+            color: #1e293b;
+            margin: 0;
+            padding: 0 0 40px 0;
+        }
+
+        /* ==================== HEADER INSTITUCIONAL ==================== */
+        header {
+            background-color: var(--unisierra-green);
+            color: white;
+            padding: 1.2rem 2rem;
+            border-bottom: 4px solid var(--unisierra-gold);
+            width: 100%;
+            margin: 0;
+        }
+
+        .header-content {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .header-logo {
+            height: 65px;
+            width: 65px;
+            background: white;
+            padding: 8px;
+            border-radius: 8px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .header-text h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            line-height: 1.2;
+            margin: 0;
+        }
+
+        .header-text p {
+            font-size: 0.95rem;
+            color: #e0e0e0;
+            margin: 0.2rem 0 0 0;
+        }
+
+        /* ==================== NAV REFACTORIZADO (SIN <p> INTERMEDIO) ==================== */
+        nav {
+            background-color: var(--verde-esmeralda);
+            width: 100%;
+            margin: 0 0 35px 0;
+            padding: 15px 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        nav a {
+            color: var(--blanco);
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 500;
+            padding: 8px 16px;
+            border-radius: 6px;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        nav a:hover {
+            background-color: rgba(255, 255, 255, 0.15);
+            color: var(--blanco);
+        }
+
+        /* Indicador activo de ubicación actual en la ruta */
+        nav .nav-current {
+            background-color: var(--azul-petroleo);
+            color: var(--blanco);
+            font-size: 15px;
+            font-weight: 600;
+            padding: 8px 16px;
+            border-radius: 6px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                padding: 15px;
+                gap: 10px;
+            }
+            nav a, nav .nav-current {
+                width: 100%;
+                text-align: center;
+            }
+        }
+
+        /* ==================== CONTENEDOR PRINCIPAL ==================== */
+        main {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        @media (max-width: 640px) {
+            main {
+                padding: 0 15px;
+            }
+        }
+
+        /* ==================== TARJETAS Y COMPONENTES ==================== */
+        .tarjeta {
+            background-color: var(--blanco);
+            border: 1px solid #cbd5e1;
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            margin-bottom: 28px;
+            overflow: hidden;
+        }
+
+        .tarjeta-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 20px 24px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .icono-box {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.35rem;
+            flex-shrink: 0;
+        }
+
+        .box-redes {
+            background-color: #2c3e50;
+            color: #f97316;
+        }
+
+        .box-bd {
+            background-color: #198754;
+            color: #ffffff;
+        }
+
+        .box-hardware {
+            background-color: #f97316;
+            color: #ffffff;
+        }
+
+        .box-software {
+            background-color: #4b5563;
+            color: #ffffff;
+        }
+
+        .tarjeta-header h2,
+        .tarjeta-header h3 {
+            color: #1e293b;
+            font-size: 1.22rem;
+            font-weight: 700;
+            margin: 0;
+            line-height: 1.3;
+        }
+
+        .tarjeta-body {
+            padding: 24px;
+        }
+
+        .tarjeta-footer {
+            padding: 16px 24px;
+            background-color: #f8fafc;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .modulo-badge {
+            background-color: #dcfce7;
+            color: #166534;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 6px 12px;
+            border-radius: 6px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .badge-gold {
+            background-color: #fef3c7;
+            color: #92400e;
+            border: 1px solid #fcd34d;
+        }
+
+        /* ==================== CONCEPTOS CLAVE ==================== */
+        .conceptos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 18px;
+        }
+
+        .concepto-card {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .concepto-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.05);
+        }
+
+        .concepto-top {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .concepto-top h4 {
+            margin: 0;
+            font-size: 1.02rem;
+            color: var(--azul-petroleo);
+            font-weight: 700;
+        }
+
+        .concepto-card p {
+            margin: 0;
+            color: #475569;
+            font-size: 0.94rem;
+            line-height: 1.55;
+        }
+
+        /* ==================== VIDEO RESPONSIVO 16:9 ==================== */
+        .video-wrapper {
+            max-width: 820px;
+            margin: 0 auto;
+        }
+
+        .video-container {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            border-radius: 10px;
+            overflow: hidden;
+            background-color: #0f172a;
+            border: 2px solid #cbd5e1;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .video-container iframe {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        /* ==================== BOTONES ==================== */
+        .btn-principal {
+            background-color: var(--unisierra-green);
+            color: var(--blanco);
+            border: none;
+            border-bottom: 3px solid var(--unisierra-gold);
+            padding: 12px 24px;
+            font-family: inherit;
+            font-size: 0.98rem;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: background-color 0.2s ease, transform 0.15s ease;
+            box-shadow: 0 3px 6px rgba(0, 104, 55, 0.2);
+        }
+
+        .btn-principal:hover {
+            background-color: #00522b;
+            transform: translateY(-1px);
+        }
+
+        .btn-secundario {
+            background-color: var(--azul-petroleo);
+            color: var(--blanco);
+            text-decoration: none;
+            border: none;
+            padding: 11px 22px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: background-color 0.2s ease;
+        }
+
+        .btn-secundario:hover {
+            background-color: #1e2b37;
+            color: var(--blanco);
+        }
+
+        /* ==================== QUIZ INTERACTIVO ==================== */
+        .hidden {
+            display: none !important;
+        }
+
+        .quiz-score-pill {
+            background-color: var(--azul-petroleo);
+            color: var(--blanco);
+            padding: 6px 14px;
+            border-radius: 8px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            border: 1px solid var(--unisierra-gold);
+        }
+
+        .quiz-score-pill strong {
+            color: var(--unisierra-gold);
+        }
+
+        .progress-wrapper {
+            margin-bottom: 20px;
+        }
+
+        .progress-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--gris-neutro);
+            margin-bottom: 8px;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 10px;
+            background-color: var(--blanco-humo);
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--unisierra-green), var(--verde-esmeralda));
+            border-right: 3px solid var(--unisierra-gold);
+            border-radius: 999px;
+            transition: width 0.35s ease;
+            width: 0%;
+        }
+
+        .question-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--azul-petroleo);
+            line-height: 1.45;
+            margin: 10px 0 20px 0;
+        }
+
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option-btn {
+            width: 100%;
+            text-align: left;
+            background-color: #f8fafc;
+            border: 2px solid #cbd5e1;
+            border-radius: 10px;
+            padding: 14px 16px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            color: #1e293b;
+            cursor: pointer;
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            transition: all 0.2s ease;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            border-color: var(--unisierra-green);
+            background-color: #f0fdf4;
+        }
+
+        .option-btn:disabled {
+            cursor: default;
+        }
+
+        .option-letter {
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            background-color: var(--azul-petroleo);
+            color: var(--blanco);
+            font-weight: 700;
+            font-size: 0.88rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .option-text {
+            padding-top: 3px;
+            line-height: 1.45;
+            font-weight: 500;
+        }
+
+        .option-btn.correct {
+            border-color: var(--verde-esmeralda);
+            background-color: #dcfce7;
+        }
+
+        .option-btn.correct .option-letter {
+            background-color: var(--verde-esmeralda);
+        }
+
+        .option-btn.incorrect {
+            border-color: var(--naranja);
+            background-color: #ffedd5;
+        }
+
+        .option-btn.incorrect .option-letter {
+            background-color: var(--naranja);
+        }
+
+        .option-btn.dimmed {
+            opacity: 0.55;
+        }
+
+        .feedback-panel {
+            margin-top: 20px;
+            padding: 16px 18px;
+            border-radius: 10px;
+            border-left: 5px solid var(--unisierra-green);
+            background-color: #f8fafc;
+            animation: fadeIn 0.25s ease;
+        }
+
+        .feedback-panel.is-correct {
+            border-left-color: var(--verde-esmeralda);
+            background-color: #f0fdf4;
+        }
+
+        .feedback-panel.is-incorrect {
+            border-left-color: var(--naranja);
+            background-color: #fff7ed;
+        }
+
+        .feedback-title {
+            font-weight: 700;
+            font-size: 1rem;
+            margin: 0 0 6px 0;
+        }
+
+        .feedback-panel.is-correct .feedback-title {
+            color: #166534;
+        }
+
+        .feedback-panel.is-incorrect .feedback-title {
+            color: #9a3412;
+        }
+
+        .feedback-text {
+            margin: 0;
+            font-size: 0.93rem;
+            color: #334155;
+            line-height: 1.55;
+        }
+
+        /* ==================== RESULTADOS FINALES ==================== */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 16px;
+            margin-bottom: 22px;
+        }
+
+        .stat-box {
+            background-color: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            padding: 16px;
+            text-align: center;
+        }
+
+        .stat-label {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--gris-neutro);
+            margin-bottom: 6px;
+        }
+
+        .stat-value {
+            font-size: 1.85rem;
+            font-weight: 800;
+            color: var(--unisierra-green);
+        }
+
+        .category-row {
+            margin-bottom: 12px;
+            background: #f8fafc;
+            padding: 12px 15px;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .category-row-header {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: var(--azul-petroleo);
+        }
+
+        .category-bar-bg {
+            width: 100%;
+            height: 8px;
+            background-color: #e2e8f0;
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .category-bar-fill {
+            height: 100%;
+            background-color: var(--verde-esmeralda);
+            border-radius: 999px;
+        }
+
+        .review-item {
+            padding: 14px;
+            border-radius: 8px;
+            border: 1px solid #cbd5e1;
+            margin-bottom: 12px;
+            background-color: var(--blanco);
+        }
+
+        .review-item.ok {
+            border-left: 4px solid var(--verde-esmeralda);
+        }
+
+        .review-item.fail {
+            border-left: 4px solid var(--naranja);
+        }
+
+        /* ==================== FOOTER / VOLVER A TEMAS ==================== */
+        .bottom-navigation {
+            max-width: 1100px;
+            margin: 10px auto 0 auto;
+            padding: 0 24px;
+            display: flex;
+            justify-content: flex-start;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
 </head>
 <body>
-    <header><h1>Plataforma de temas</h1></header>
 
-    <nav><p><a href="../cursos.html">Cursos</a> <a href="TemasSW.html">Temas</a> <strong>Materiales: 1.1. Requisitos</strong></p></nav>
+    <!-- ==================== HEADER INSTITUCIONAL ==================== -->
+    <header>
+        <div class="header-content">
+            <div class="header-logo" aria-hidden="true">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#006837" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                    <polyline points="14 2 14 8 20 8"></polyline>
+                    <path d="M9 15l2 2 4-4" stroke="#d4af37" stroke-width="2.5"></path>
+                    <line x1="8" y1="10" x2="10" y2="10"></line>
+                </svg>
+            </div>
+            <div class="header-text">
+                <h1>Plataforma de temas</h1>
+                <p>Ingeniería de Software • Unidad 1: Elicitación y Análisis de Requisitos</p>
+            </div>
+        </div>
+    </header>
 
+    <!-- ==================== NAVEGACIÓN DE MIGAS DE PAN ==================== -->
+    <nav aria-label="Navegación de ruta">
+        <a href="../cursos.html">Cursos</a>
+        <a href="TemasSW.html">Temas</a>
+        <span class="nav-current" aria-current="page">Materiales: 1.1. Requisitos</span>
+    </nav>
+
+    <!-- ==================== CONTENIDO PRINCIPAL ==================== -->
     <main>
         <article>
-            <h2>Materiales de Estudio — Tema 1.1: Elicitación y Análisis de Requisitos</h2>
-            
-            <section>
-                <h3>Información del Tema y Conceptos Clave</h3>
-                <p><strong>1. Requisitos Funcionales:</strong> Describen lo que el sistema debe hacer, sus funciones, entradas y salidas específicas.</p>
-                <p><strong>2. Requisitos No Funcionales:</strong> Definen atributos de calidad del sistema como rendimiento, seguridad, disponibilidad y restricciones técnicas.</p>
-                <p><strong>3. Historias de Usuario:</strong> Descripciones cortas y simples de una característica contadas desde la perspectiva de la persona que desea la nueva capacidad.</p>
+            <!-- Encabezado General de la Lección -->
+            <div class="tarjeta">
+                <div class="tarjeta-header">
+                    <div class="icono-box box-bd">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+                            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="modulo-badge" style="display: inline-block; margin-bottom: 6px;">Tema 1.1</span>
+                        <h2>Materiales de Estudio — Tema 1.1: Elicitación y Análisis de Requisitos</h2>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECCIÓN 1: INFORMACIÓN DEL TEMA Y CONCEPTOS CLAVE -->
+            <section class="tarjeta" aria-labelledby="titulo-conceptos">
+                <div class="tarjeta-header">
+                    <div class="icono-box box-redes">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <line x1="12" y1="16" x2="12" y2="12"></line>
+                            <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                        </svg>
+                    </div>
+                    <h3 id="titulo-conceptos">Información del Tema y Conceptos Clave</h3>
+                </div>
+                <div class="tarjeta-body">
+                    <div class="conceptos-grid">
+                        <!-- Concepto 1 -->
+                        <div class="concepto-card">
+                            <div class="concepto-top">
+                                <div class="icono-box box-redes" style="width: 42px; height: 42px; font-size: 1.1rem;">
+                                    <strong>01</strong>
+                                </div>
+                                <h4>Requisitos Funcionales</h4>
+                            </div>
+                            <p>Describen lo que el sistema debe hacer, sus funciones, entradas y salidas específicas.</p>
+                        </div>
+
+                        <!-- Concepto 2 -->
+                        <div class="concepto-card">
+                            <div class="concepto-top">
+                                <div class="icono-box box-bd" style="width: 42px; height: 42px; font-size: 1.1rem;">
+                                    <strong>02</strong>
+                                </div>
+                                <h4>Requisitos No Funcionales</h4>
+                            </div>
+                            <p>Definen atributos de calidad del sistema como rendimiento, seguridad, disponibilidad y restricciones técnicas.</p>
+                        </div>
+
+                        <!-- Concepto 3 -->
+                        <div class="concepto-card">
+                            <div class="concepto-top">
+                                <div class="icono-box box-hardware" style="width: 42px; height: 42px; font-size: 1.1rem;">
+                                    <strong>03</strong>
+                                </div>
+                                <h4>Historias de Usuario</h4>
+                            </div>
+                            <p>Descripciones cortas y simples de una característica contadas desde la perspectiva de la persona que desea la nueva capacidad.</p>
+                        </div>
+                    </div>
+                </div>
             </section>
 
-            <section>
-                <h3>Video de Apoyo: Ingeniería de Requisitos Explicada</h3>
-                <div class="video-container">
-                    <iframe width="560" height="315" src="https://www.youtube.com/embed/ZS_k-_mVnfs" title="Ingeniería de Requisitos" frameborder="0" allowfullscreen></iframe>
+            <!-- SECCIÓN 2: VIDEO DE APOYO -->
+            <section class="tarjeta" aria-labelledby="titulo-video">
+                <div class="tarjeta-header">
+                    <div class="icono-box box-hardware">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                        </svg>
+                    </div>
+                    <h3 id="titulo-video">Video de Apoyo: Ingeniería de Requisitos Explicada</h3>
+                </div>
+                <div class="tarjeta-body">
+                    <div class="video-wrapper">
+                        <div class="video-container">
+                            <iframe 
+                                src="https://www.youtube.com/embed/ZS_k-_mVnfs" 
+                                title="Ingeniería de Requisitos" 
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                                allowfullscreen>
+                            </iframe>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECCIÓN 3: QUIZ INTERACTIVO DE EVALUACIÓN (DEBAJO DE LA INFORMACIÓN Y VIDEO) -->
+            <section id="quiz-section" class="tarjeta" aria-labelledby="titulo-quiz">
+                <div class="tarjeta-header" style="justify-content: space-between; flex-wrap: wrap;">
+                    <div style="display: flex; align-items: center; gap: 15px;">
+                        <div class="icono-box box-software">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                                <path d="M9 11l3 3L22 4"></path>
+                                <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 id="titulo-quiz">Evaluación Práctica: Ingeniería de Requisitos</h3>
+                            <span style="font-size: 0.88rem; color: var(--gris-neutro);">Comprueba tu comprensión del tema 1.1 con 12 reactivos interactivos</span>
+                        </div>
+                    </div>
+                    <div id="live-score-pill" class="quiz-score-pill hidden">
+                        Aciertos: <strong id="header-score">0 / 12</strong>
+                    </div>
+                </div>
+
+                <!-- Vista A: Introducción al Quiz -->
+                <div id="quiz-start-view">
+                    <div class="tarjeta-body">
+                        <p style="margin: 0; color: #475569; font-size: 0.96rem; line-height: 1.6;">
+                            Una vez revisados los conceptos clave y el video de apoyo, realiza esta evaluación diagnóstica. Incluye preguntas sobre <strong>Requisitos Funcionales y No Funcionales</strong>, criterios de calidad del estándar <strong>IEEE 830 / ISO 29148</strong>, <strong>Técnicas de Elicitación</strong>, <strong>Historias de Usuario (Connextra e INVEST)</strong>, <strong>Validación vs. Verificación</strong> y <strong>Trazabilidad</strong>.
+                        </p>
+                    </div>
+                    <div class="tarjeta-footer">
+                        <span class="modulo-badge">12 Preguntas • Retroalimentación Inmediata</span>
+                        <button type="button" id="btn-start-quiz" class="btn-principal">
+                            <span>Comenzar Evaluación</span>
+                            <span>&#10140;</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Vista B: Pregunta Activa -->
+                <div id="quiz-active-view" class="hidden">
+                    <div class="tarjeta-body">
+                        <div class="progress-wrapper">
+                            <div class="progress-meta">
+                                <span id="question-counter">Pregunta 1 de 12</span>
+                                <span id="progress-percent">8% completado</span>
+                            </div>
+                            <div class="progress-track">
+                                <div id="progress-fill" class="progress-fill"></div>
+                            </div>
+                        </div>
+
+                        <span id="question-category-badge" class="modulo-badge">Categoría</span>
+                        <h4 id="question-text" class="question-title">Cargando enunciado...</h4>
+
+                        <div id="options-container" class="options-list"></div>
+
+                        <div id="feedback-panel" class="feedback-panel hidden">
+                            <h5 id="feedback-title" class="feedback-title">Resultado</h5>
+                            <p id="feedback-text" class="feedback-text"></p>
+                        </div>
+                    </div>
+                    <div class="tarjeta-footer">
+                        <span class="modulo-badge badge-gold">IEEE 830 / ISO 29148</span>
+                        <button type="button" id="btn-next-question" class="btn-principal hidden">
+                            <span id="btn-next-label">Siguiente Pregunta</span>
+                            <span>&#10140;</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Vista C: Resultados Finales -->
+                <div id="quiz-results-view" class="hidden">
+                    <div class="tarjeta-body">
+                        <div class="stats-grid">
+                            <div class="stat-box">
+                                <span class="stat-label">Calificación</span>
+                                <span id="final-percentage" class="stat-value">0%</span>
+                            </div>
+                            <div class="stat-box">
+                                <span class="stat-label">Aciertos</span>
+                                <span id="final-score" class="stat-value" style="color: var(--azul-petroleo);">0 / 12</span>
+                            </div>
+                            <div class="stat-box">
+                                <span class="stat-label">Nivel Alcanzado</span>
+                                <span id="final-grade-label" class="stat-value" style="font-size: 1.35rem; padding-top: 6px; display: block;">Evaluado</span>
+                            </div>
+                        </div>
+
+                        <div id="result-banner" class="feedback-panel is-correct" style="margin-top: 0; margin-bottom: 22px;">
+                            <h5 id="result-banner-title" class="feedback-title">Diagnóstico General</h5>
+                            <p id="result-banner-text" class="feedback-text"></p>
+                        </div>
+
+                        <h4 style="font-size: 1.02rem; color: var(--azul-petroleo); margin: 0 0 12px 0;">Desempeño por Área Temática</h4>
+                        <div id="category-breakdown" style="margin-bottom: 22px;"></div>
+
+                        <details style="background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px; padding: 14px;">
+                            <summary style="font-weight: 700; color: var(--azul-petroleo); cursor: pointer; font-size: 0.95rem;">
+                                Ver revisión detallada de las 12 preguntas y sus explicaciones
+                            </summary>
+                            <div id="review-container" style="margin-top: 14px;"></div>
+                        </details>
+                    </div>
+                    <div class="tarjeta-footer">
+                        <span class="modulo-badge">Evaluación Completada</span>
+                        <button type="button" id="btn-retry-quiz" class="btn-principal">
+                            <span>&#8635;</span>
+                            <span>Volver a Intentar Quiz</span>
+                        </button>
+                    </div>
                 </div>
             </section>
         </article>
     </main>
 
-    <p><a href="TemasSW.html">Volver a Temas</a></p>
+    <!-- ==================== ENLACE PARA VOLVER A TEMAS ==================== -->
+    <footer class="bottom-navigation">
+        <a href="TemasSW.html" class="btn-secundario">&#8592; Volver a Temas</a>
+    </footer>
+
+    <script>
+        /* ==================== BANCO DE 12 PREGUNTAS SOBRE REQUISITOS DE SOFTWARE ==================== */
+        const quizQuestions = [
+            {
+                category: "Requisitos Funcionales vs. No Funcionales",
+                question: "¿Cuál de los siguientes enunciados corresponde estrictamente a un Requisito Funcional del software?",
+                options: [
+                    "El sistema debe responder a cualquier consulta de búsqueda en menos de 1.5 segundos bajo carga normal.",
+                    "El sistema debe permitir al usuario filtrar los pedidos por rango de fechas y exportar el listado a CSV.",
+                    "La interfaz web debe cumplir con los lineamientos de accesibilidad WCAG 2.1 nivel AA.",
+                    "La plataforma debe garantizar una disponibilidad operativa del 99.9% anual."
+                ],
+                correctIndex: 1,
+                explanation: "Un requisito funcional especifica una acción, servicio o comportamiento concreto que el sistema debe ejecutar (filtrar y exportar pedidos). Las demás opciones describen atributos de calidad (rendimiento, accesibilidad y disponibilidad), que son requisitos no funcionales."
+            },
+            {
+                category: "Requisitos Funcionales vs. No Funcionales",
+                question: "Una especificación establece que 'todas las contraseñas de usuario deben almacenarse mediante hash criptográfico Argon2id'. ¿Cómo se clasifica este requisito?",
+                options: [
+                    "Requisito Funcional de Inicio de Sesión.",
+                    "Requisito de Negocio de Alto Nivel.",
+                    "Requisito No Funcional (Atributo de Seguridad / Restricción Técnica).",
+                    "Regla de Navegación de Interfaz."
+                ],
+                correctIndex: 2,
+                explanation: "Los requisitos relacionados con seguridad, cifrado, rendimiento, portabilidad o restricciones de implementación forman parte de los Requisitos No Funcionales (RNF), ya que definen cómo debe comportarse o protegerse el sistema."
+            },
+            {
+                category: "Estándar IEEE 830 / ISO 29148",
+                question: "De acuerdo con el estándar IEEE 830 e ISO/IEC/IEEE 29148, ¿cuándo se considera que un requisito en una SRS es 'Verificable'?",
+                options: [
+                    "Cuando está redactado exclusivamente mediante notación matemática formal.",
+                    "Cuando existe un proceso finito y objetivo mediante el cual una persona o prueba puede comprobar que el software lo cumple.",
+                    "Cuando el cliente firma el acta de constitución del proyecto.",
+                    "Cuando el requisito no tiene dependencias con otros módulos."
+                ],
+                correctIndex: 1,
+                explanation: "Un requisito es verificable si puede probarse objetivamente mediante inspección, análisis, demostración o ejecución de pruebas. Términos subjetivos impiden verificar su cumplimiento."
+            },
+            {
+                category: "Estándar IEEE 830 / ISO 29148",
+                question: "¿Cuál de las siguientes redacciones viola el criterio de 'No Ambigüedad' exigido en una Especificación de Requisitos de Software (SRS)?",
+                options: [
+                    "El sistema bloqueará la cuenta del usuario tras 5 intentos fallidos consecutivos de autenticación.",
+                    "El módulo de facturación calculará el IVA del 16% sobre el subtotal de artículos gravables.",
+                    "El sistema deberá procesar las transacciones de pago de manera rápida, intuitiva y amigable.",
+                    "El sistema enviará un correo de confirmación en un plazo máximo de 10 segundos tras registrar la compra."
+                ],
+                correctIndex: 2,
+                explanation: "Adjetivos subjetivos como 'rápida', 'intuitiva' o 'amigable' son ambiguos porque cada interesado los interpretará de manera distinta. Deben sustituirse por criterios medibles."
+            },
+            {
+                category: "Técnicas de Elicitación",
+                question: "¿Qué técnica de elicitación resulta más efectiva cuando los usuarios operativos tienen dificultad para explicar verbalmente tareas complejas o implícitas de su trabajo diario?",
+                options: [
+                    "Cuestionarios cerrados enviados por correo electrónico.",
+                    "Observación directa o Etnografía en el puesto de trabajo (Job Shadowing).",
+                    "Revisión exclusiva de diagramas de despliegue antiguos.",
+                    "Lectura de normas ISO genéricas."
+                ],
+                correctIndex: 1,
+                explanation: "La etnografía u observación directa permite al ingeniero de requisitos observar el flujo real de trabajo, detectando pasos tácitos y excepciones cotidianas que los usuarios suelen omitir en entrevistas."
+            },
+            {
+                category: "Técnicas de Elicitación",
+                question: "¿Cuál es el objetivo principal de desarrollar un prototipo exploratorio (desechable) durante la etapa de análisis de requisitos?",
+                options: [
+                    "Desplegar ese mismo código en producción para reducir costos de desarrollo.",
+                    "Validar la capacidad máxima de conexiones simultáneas de la base de datos.",
+                    "Facilitar que los stakeholders visualicen el comportamiento esperado y descubran requisitos ocultos o malentendidos temprano.",
+                    "Eliminar la necesidad de realizar pruebas de aceptación."
+                ],
+                correctIndex: 2,
+                explanation: "Los prototipos desechables permiten validar ideas de interfaz e interacción con los interesados antes de programar el sistema real, disminuyendo el riesgo de construir funcionalidades equivocadas."
+            },
+            {
+                category: "Historias de Usuario e INVEST",
+                question: "En el desarrollo ágil, ¿cuál es la estructura estándar (plantilla Connextra) para redactar una Historia de Usuario?",
+                options: [
+                    "DADO [un contexto inicial], CUANDO [ocurre un evento], ENTONCES [se obtiene un resultado].",
+                    "COMO [rol de usuario], QUIERO [funcionalidad u objetivo], PARA [beneficio o valor de negocio].",
+                    "EL SISTEMA DEBERÁ [acción] SUJETO A [restricción técnica].",
+                    "SI [condición] ENTONCES [proceso] DE LO CONTRARIO [excepción]."
+                ],
+                correctIndex: 1,
+                explanation: "La plantilla 'Como [rol], quiero [funcionalidad], para [beneficio]' enfoca el requisito en el usuario y en el valor que aporta. La estructura 'Dado/Cuando/Entonces' corresponde a los criterios de aceptación en formato Gherkin."
+            },
+            {
+                category: "Historias de Usuario e INVEST",
+                question: "En el acrónimo INVEST utilizado para evaluar la calidad de una Historia de Usuario, ¿qué significa la letra 'N'?",
+                options: [
+                    "Normalizada (Normalized)",
+                    "Negociable (Negotiable)",
+                    "Numérica (Numerical)",
+                    "Necesaria (Necessary)"
+                ],
+                correctIndex: 1,
+                explanation: "INVEST significa: Independiente, Negociable, Valiosa, Estimable, Pequeña (Small) y Comprobable (Testable). Que sea 'Negociable' implica que los detalles se conversan y refinan entre el cliente y el equipo técnico."
+            },
+            {
+                category: "Validación vs. Verificación",
+                question: "Según la distinción clásica de Barry Boehm, ¿qué diferencia a la Validación de la Verificación de requisitos?",
+                options: [
+                    "Validación es revisar ortografía; Verificación es compilar el código fuente.",
+                    "Validación asegura que 'estamos construyendo el producto correcto' (necesidades reales del cliente); Verificación asegura que 'construimos el producto correctamente' (cumple estándares y especificaciones).",
+                    "Validación la realiza el programador; Verificación la realiza exclusivamente el usuario final.",
+                    "Ambos conceptos significan exactamente lo mismo en ingeniería de software."
+                ],
+                correctIndex: 1,
+                explanation: "La validación confirma que los requisitos reflejan las verdaderas necesidades del negocio y del usuario, mientras que la verificación comprueba que el documento y el producto cumplen formalmente con las especificaciones definidas."
+            },
+            {
+                category: "Validación vs. Verificación",
+                question: "¿Qué técnica de aseguramiento de calidad consiste en que un equipo multidisciplinario revise sistemáticamente el documento SRS para detectar defectos, omisiones e inconsistencias antes de codificar?",
+                options: [
+                    "Pruebas de estrés de red.",
+                    "Inspección formal o revisión por pares (Peer Review).",
+                    "Integración continua automatizada.",
+                    "Refactorización de base de datos."
+                ],
+                correctIndex: 1,
+                explanation: "Las inspecciones formales son revisiones estáticas estructuradas muy eficaces para detectar errores en la especificación de requisitos cuando corregirlos es mucho más económico que en etapas posteriores."
+            },
+            {
+                category: "Trazabilidad y Gestión de Cambios",
+                question: "¿Para qué sirve principalmente una Matriz de Trazabilidad de Requisitos (RTM)?",
+                options: [
+                    "Para calcular el salario por hora de los analistas de sistemas.",
+                    "Para vincular cada requisito con su origen de negocio y con los artefactos de diseño, código y casos de prueba asociados.",
+                    "Para sustituir el repositorio de control de versiones Git.",
+                    "Para listar únicamente los errores ocurridos en el servidor de producción."
+                ],
+                correctIndex: 1,
+                explanation: "La Matriz de Trazabilidad permite realizar análisis de impacto ante solicitudes de cambio (identificando qué módulos y pruebas se ven afectados) y asegura que todos los requisitos sean implementados y probados."
+            },
+            {
+                category: "Trazabilidad y Gestión de Cambios",
+                question: "¿Cómo se denomina al fenómeno en el que los requisitos de un proyecto crecen o cambian de forma descontrolada sin ajustar el presupuesto, el cronograma ni los recursos?",
+                options: [
+                    "Línea base congelada (Baseline Freeze).",
+                    "Scope Creep (corrupción o deslizamiento del alcance).",
+                    "Elicitación iterativa controlada.",
+                    "Refinamiento del Backlog."
+                ],
+                correctIndex: 1,
+                explanation: "El 'Scope Creep' ocurre cuando se incorporan nuevas funcionalidades de manera informal sin pasar por un comité de control de cambios ni recalibrar tiempos y costos, poniendo en riesgo el éxito del proyecto."
+            }
+        ];
+
+        /* ==================== ESTADO Y REFERENCIAS DEL DOM ==================== */
+        let currentIndex = 0;
+        let score = 0;
+        let answeredCurrent = false;
+        let userHistory = [];
+
+        const quizStartView = document.getElementById('quiz-start-view');
+        const quizActiveView = document.getElementById('quiz-active-view');
+        const quizResultsView = document.getElementById('quiz-results-view');
+
+        const liveScorePill = document.getElementById('live-score-pill');
+        const headerScoreEl = document.getElementById('header-score');
+
+        const btnStartQuiz = document.getElementById('btn-start-quiz');
+        const btnNextQuestion = document.getElementById('btn-next-question');
+        const btnNextLabel = document.getElementById('btn-next-label');
+        const btnRetryQuiz = document.getElementById('btn-retry-quiz');
+
+        const questionCounterEl = document.getElementById('question-counter');
+        const progressPercentEl = document.getElementById('progress-percent');
+        const progressFillEl = document.getElementById('progress-fill');
+        const questionCategoryBadgeEl = document.getElementById('question-category-badge');
+        const questionTextEl = document.getElementById('question-text');
+        const optionsContainerEl = document.getElementById('options-container');
+        const feedbackPanelEl = document.getElementById('feedback-panel');
+        const feedbackTitleEl = document.getElementById('feedback-title');
+        const feedbackTextEl = document.getElementById('feedback-text');
+
+        /* ==================== LÓGICA DEL QUIZ ==================== */
+        function startQuiz() {
+            currentIndex = 0;
+            score = 0;
+            answeredCurrent = false;
+            userHistory = [];
+
+            headerScoreEl.textContent = `0 / ${quizQuestions.length}`;
+            liveScorePill.classList.remove('hidden');
+
+            quizStartView.classList.add('hidden');
+            quizResultsView.classList.add('hidden');
+            quizActiveView.classList.remove('hidden');
+
+            renderQuestion();
+        }
+
+        function renderQuestion() {
+            answeredCurrent = false;
+            const item = quizQuestions[currentIndex];
+            const total = quizQuestions.length;
+            const percent = Math.round(((currentIndex + 1) / total) * 100);
+
+            questionCounterEl.textContent = `Pregunta ${currentIndex + 1} de ${total}`;
+            progressPercentEl.textContent = `${percent}% completado`;
+            progressFillEl.style.width = `${percent}%`;
+
+            questionCategoryBadgeEl.textContent = item.category;
+            questionTextEl.textContent = `${currentIndex + 1}. ${item.question}`;
+
+            feedbackPanelEl.classList.add('hidden');
+            btnNextQuestion.classList.add('hidden');
+
+            optionsContainerEl.innerHTML = '';
+            const letters = ['A', 'B', 'C', 'D'];
+
+            item.options.forEach((optionText, idx) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'option-btn';
+                btn.innerHTML = `
+                    <span class="option-letter">${letters[idx]}</span>
+                    <span class="option-text">${optionText}</span>
+                `;
+                btn.addEventListener('click', () => handleSelectOption(idx));
+                optionsContainerEl.appendChild(btn);
+            });
+        }
+
+        function handleSelectOption(selectedIndex) {
+            if (answeredCurrent) return;
+            answeredCurrent = true;
+
+            const item = quizQuestions[currentIndex];
+            const isCorrect = selectedIndex === item.correctIndex;
+            const buttons = optionsContainerEl.querySelectorAll('.option-btn');
+
+            if (isCorrect) {
+                score++;
+                headerScoreEl.textContent = `${score} / ${quizQuestions.length}`;
+            }
+
+            userHistory.push({
+                question: item.question,
+                category: item.category,
+                selected: item.options[selectedIndex],
+                correct: item.options[item.correctIndex],
+                explanation: item.explanation,
+                isCorrect: isCorrect
+            });
+
+            buttons.forEach((btn, idx) => {
+                btn.disabled = true;
+                if (idx === item.correctIndex) {
+                    btn.classList.add('correct');
+                } else if (idx === selectedIndex && !isCorrect) {
+                    btn.classList.add('incorrect');
+                } else {
+                    btn.classList.add('dimmed');
+                }
+            });
+
+            feedbackPanelEl.classList.remove('hidden', 'is-correct', 'is-incorrect');
+            if (isCorrect) {
+                feedbackPanelEl.classList.add('is-correct');
+                feedbackTitleEl.innerHTML = '&#10004; ¡Respuesta Correcta!';
+            } else {
+                feedbackPanelEl.classList.add('is-incorrect');
+                feedbackTitleEl.innerHTML = '&#10006; Respuesta Incorrecta';
+            }
+            feedbackTextEl.textContent = item.explanation;
+
+            btnNextLabel.textContent = (currentIndex === quizQuestions.length - 1)
+                ? 'Ver Resultados Finales'
+                : 'Siguiente Pregunta';
+            btnNextQuestion.classList.remove('hidden');
+        }
+
+        function nextQuestion() {
+            if (currentIndex < quizQuestions.length - 1) {
+                currentIndex++;
+                renderQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        function showResults() {
+            quizActiveView.classList.add('hidden');
+            quizResultsView.classList.remove('hidden');
+            liveScorePill.classList.add('hidden');
+
+            const total = quizQuestions.length;
+            const pct = Math.round((score / total) * 100);
+
+            document.getElementById('final-percentage').textContent = `${pct}%`;
+            document.getElementById('final-score').textContent = `${score} / ${total}`;
+
+            const gradeLabel = document.getElementById('final-grade-label');
+            const banner = document.getElementById('result-banner');
+            const bannerTitle = document.getElementById('result-banner-title');
+            const bannerText = document.getElementById('result-banner-text');
+
+            banner.classList.remove('is-correct', 'is-incorrect');
+
+            if (pct >= 85) {
+                gradeLabel.textContent = 'Excelente';
+                gradeLabel.style.color = 'var(--verde-esmeralda)';
+                banner.classList.add('is-correct');
+                bannerTitle.textContent = '¡Dominio Sobresaliente en Ingeniería de Requisitos!';
+                bannerText.textContent = 'Has demostrado una sólida comprensión de los estándares IEEE 830 / ISO 29148, técnicas de elicitación, historias de usuario ágiles y gestión de trazabilidad.';
+            } else if (pct >= 60) {
+                gradeLabel.textContent = 'Aprobado';
+                gradeLabel.style.color = 'var(--unisierra-green)';
+                banner.classList.add('is-correct');
+                bannerTitle.textContent = '¡Buen Desempeño Académico!';
+                bannerText.textContent = 'Cuentas con bases firmes en especificación de requisitos. Revisa las áreas temáticas con menor porcentaje para perfeccionar tu dominio.';
+            } else {
+                gradeLabel.textContent = 'En Refuerzo';
+                gradeLabel.style.color = 'var(--naranja)';
+                banner.classList.add('is-incorrect');
+                bannerTitle.textContent = 'Se Recomienda Repasar los Fundamentos';
+                bannerText.textContent = 'Repasa los conceptos clave y el video de apoyo en la parte superior, y vuelve a intentar la evaluación para afianzar los temas.';
+            }
+
+            // Desglose por categorías
+            const catStats = {};
+            userHistory.forEach(entry => {
+                if (!catStats[entry.category]) {
+                    catStats[entry.category] = { total: 0, correct: 0 };
+                }
+                catStats[entry.category].total++;
+                if (entry.isCorrect) catStats[entry.category].correct++;
+            });
+
+            const breakdownEl = document.getElementById('category-breakdown');
+            breakdownEl.innerHTML = '';
+
+            Object.entries(catStats).forEach(([catName, data]) => {
+                const catPct = Math.round((data.correct / data.total) * 100);
+                const barColor = catPct >= 75 ? 'var(--verde-esmeralda)' : (catPct >= 50 ? 'var(--unisierra-gold)' : 'var(--naranja)');
+
+                const row = document.createElement('div');
+                row.className = 'category-row';
+                row.innerHTML = `
+                    <div class="category-row-header">
+                        <span>${catName}</span>
+                        <span>${data.correct} de ${data.total} (${catPct}%)</span>
+                    </div>
+                    <div class="category-bar-bg">
+                        <div class="category-bar-fill" style="width: ${catPct}%; background-color: ${barColor};"></div>
+                    </div>
+                `;
+                breakdownEl.appendChild(row);
+            });
+
+            // Revisión detallada de respuestas
+            const reviewContainer = document.getElementById('review-container');
+            reviewContainer.innerHTML = '';
+
+            userHistory.forEach((entry, idx) => {
+                const div = document.createElement('div');
+                div.className = `review-item ${entry.isCorrect ? 'ok' : 'fail'}`;
+                div.innerHTML = `
+                    <div style="font-weight: 700; color: var(--azul-petroleo); margin-bottom: 6px; font-size: 0.94rem;">
+                        ${idx + 1}. ${entry.question}
+                    </div>
+                    <div style="font-size: 0.88rem; margin-bottom: 4px; color: ${entry.isCorrect ? '#166534' : '#9a3412'};">
+                        <strong>Tu respuesta:</strong> ${entry.selected} ${entry.isCorrect ? '(&#10004;)' : '(&#10006;)'}
+                    </div>
+                    ${!entry.isCorrect ? `<div style="font-size: 0.88rem; margin-bottom: 6px; color: #166534;"><strong>Respuesta correcta:</strong> ${entry.correct}</div>` : ''}
+                    <div style="font-size: 0.85rem; color: #475569; background: #f8fafc; padding: 8px 10px; border-radius: 6px; margin-top: 6px;">
+                        <strong>Explicación:</strong> ${entry.explanation}
+                    </div>
+                `;
+                reviewContainer.appendChild(div);
+            });
+        }
+
+        btnStartQuiz.addEventListener('click', startQuiz);
+        btnNextQuestion.addEventListener('click', nextQuestion);
+        btnRetryQuiz.addEventListener('click', startQuiz);
+    </script>
 </body>
 </html>
