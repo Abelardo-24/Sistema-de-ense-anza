@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Control de Asistencia - UNISIERRA</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="EstiloVerificacion.css">
+    <style>
+        .alerta-verde { background: #d4edda; color: #155724; padding: 12px; border-radius: 8px; margin-top: 15px; }
+        .alerta-roja  { background: #f8d7da; color: #721c24; padding: 12px; border-radius: 8px; margin-top: 15px; }
+    </style>
+</head>
+<body>
+    <header class="top-header">
+        <div class="header-brand">
+            <div class="logo-box">
+                <img src="logo.png" alt="Logo Universidad de la Sierra">
+            </div>
+            <div class="header-titles">
+                <h1>Universidad de la Sierra</h1>
+                <p>Control de Asistencia | Ingeniería en Sistemas Computacionales</p>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="auth-vista">
+            <div class="contenedor-titulo">
+                <h2 class="titulo-seccion">Control de Asistencia y Alertas</h2>
+            </div>
+
+            <form class="form-auth" id="formAsistencia">
+                <p>
+                    <label for="nombreAlumno">Nombre del alumno:</label>
+                    <input type="text" id="nombreAlumno" placeholder="Ej. Juan Pérez" required>
+                </p>
+                <p>
+                    <label for="totalClases">Total de clases del parcial:</label>
+                    <input type="number" id="totalClases" min="1" value="20" required>
+                </p>
+                <p>
+                    <label for="asistencias">Asistencias:</label>
+                    <input type="number" id="asistencias" min="0" required>
+                </p>
+                <p>
+                    <label for="retardos">Retardos (valen 0.5):</label>
+                    <input type="number" id="retardos" min="0" value="0" required>
+                </p>
+
+                <button type="submit" class="btn-guardar">Calcular Asistencia</button>
+
+                <div id="resultadoAsistencia" role="alert" style="display: none;"></div>
+            </form>
+        </section>
+    </main>
+
+    <script src="asistencia.js"></script>
+</body>
+</html>
+
