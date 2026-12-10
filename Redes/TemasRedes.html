@@ -3,71 +3,163 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Plataforma de temas</title>
+    <title>Plataforma de temas - Redes</title>
+    <link rel="stylesheet" href="../css/CSS/personalizacion.css">
 </head>
 <body>
-
     <header>
-        <h1>Plataforma de temas</h1>
+        <div class="header-content">
+            <div class="header-text">
+                <h1>Plataforma de temas</h1>
+                <p>Módulo de Redes — Unidad 1: Las Redes en la Actualidad</p>
+            </div>
+        </div>
     </header>
 
-
     <nav aria-label="Ruta de navegación">
-        <p>
-            <a href="../cursos.html">Cursos</a> 
-            <a href="Unidades.html">Unidad 1: Las Redes en la Actualidad</a> 
-            <strong>Temas</strong>
-        </p>
+        <span>Redes</span>
+        <a href="../cursos.html">Cursos</a>
+        <a href="Unidades.html">Unidad 1: Las Redes en la Actualidad</a>
+        <a href="TemasRedes.html" style="background-color: var(--azul-oscuro);">Temas</a>
     </nav>
 
-    <main>
-        <section>
+    <main class="contenedor-principal">
+        <div class="contenedor-titulo">
+            <h2 class="titulo-seccion">Temas del Módulo de Redes</h2>
+            <p id="resumen-progreso-redes" class="resumen-progreso">Progreso: 0 de 3 materiales completados</p>
+        </div>
 
-        
-            <h3>1.0. Introduccion</h3>
-            <details open>
-                <summary><strong>1.0. Introduccion</strong></summary>
-                <article>
-                    <h4>Materiales de Estudio</h4>
-                    <p>
-                        <a href="MaterialesR1.0.html">Ver Materiales de 1.0. Introduccion</a>
-                    </p>
-                </article>
-            </details>
+        <section class="barra-controles" aria-label="Filtros y búsqueda">
+            <div class="campo-control">
+                <label for="buscar-tema-redes">Buscar tema o concepto:</label>
+                <input type="search" id="buscar-tema-redes" placeholder="Ej. paquetes, 5G, routers, switches...">
+            </div>
 
-            <hr>
-
-            <!-- TEMA 1.1 -->
-            <details>
-                <summary><strong>1.1. Las Redes Afectan nuestras vidas</strong></summary>
-                <article>
-                    <h4>Materiales de Estudio</h4>
-                    <p>
-                        <a href="MaterialesR1.1.html">Ver Materiales de 1.1. Las Redes Afectan nuestras vidas</a>
-                    </p>
-                </article>
-            </details>
-
-            <hr>
-
-            <!-- TEMA 1.2 -->
-            <details>
-                <summary><strong>1.2. Componentes de la red</strong></summary>
-                <article>
-                    <h4>Materiales de Estudio</h4>
-                    <p>
-                        <a href="MaterialesR1.2.html">Ver Materiales de 1.2. Componentes de la red</a>
-                    </p>
-                </article>
-            </details>
-
-            <hr>
-
+            <div class="campo-control">
+                <label for="filtro-unidad-redes">Filtrar por bloque:</label>
+                <select id="filtro-unidad-redes">
+                    <option value="todos">Todos los temas</option>
+                    <option value="fundamentos">Fundamentos y conectividad</option>
+                    <option value="infraestructura">Impacto y componentes</option>
+                </select>
+            </div>
         </section>
+
+        <div class="layout-temas">
+            <section class="lista-temas" aria-label="Listado de temas de Redes">
+                <div class="bloque-modulo" data-modulo="fundamentos">
+                    <h3 class="titulo-bloque">Fundamentos y conectividad</h3>
+
+                    <article class="item-material"
+                        data-id="mat-r1-0"
+                        data-titulo="1.0. Introducción a las Redes"
+                        data-resumen="Cómo viajan los datos en paquetes a través de routers e infraestructura global de conectividad (fibra óptica, satélites, ISP)."
+                        data-url="MaterialesR1.0.html">
+                        <div class="item-material__encabezado">
+                            <label class="etiqueta-completado">
+                                <input type="checkbox" class="check-completado-redes" data-id="mat-r1-0">
+                                <span>Completado</span>
+                            </label>
+                            <span class="etiqueta-tema">Tema 1.0</span>
+                        </div>
+                        <h4>1.0. Introducción a las Redes</h4>
+                        <p>Paquetes de datos, rutas mediante routers e infraestructura global.</p>
+                        <div class="item-material__acciones">
+                            <button type="button" class="btn-secundario btn-vista-previa-redes">Vista previa</button>
+                            <a href="MaterialesR1.0.html" class="enlace-material">Abrir materiales →</a>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="bloque-modulo" data-modulo="infraestructura">
+                    <h3 class="titulo-bloque">Impacto y componentes</h3>
+
+                    <article class="item-material"
+                        data-id="mat-r1-1"
+                        data-titulo="1.1. Las Redes Afectan nuestras vidas"
+                        data-resumen="Transformación del trabajo remoto, educación virtual, alta velocidad (5G, fibra óptica) e Internet de las Cosas (IoT)."
+                        data-url="MaterialesR1.1.html">
+                        <div class="item-material__encabezado">
+                            <label class="etiqueta-completado">
+                                <input type="checkbox" class="check-completado-redes" data-id="mat-r1-1">
+                                <span>Completado</span>
+                            </label>
+                            <span class="etiqueta-tema">Tema 1.1</span>
+                        </div>
+                        <h4>1.1. Las Redes Afectan nuestras vidas</h4>
+                        <p>Impacto en educación y trabajo, tendencias 5G y dispositivos IoT.</p>
+                        <div class="item-material__acciones">
+                            <button type="button" class="btn-secundario btn-vista-previa-redes">Vista previa</button>
+                            <a href="MaterialesR1.1.html" class="enlace-material">Abrir materiales →</a>
+                        </div>
+                    </article>
+
+                    <article class="item-material"
+                        data-id="mat-r1-2"
+                        data-titulo="1.2. Componentes de la red"
+                        data-resumen="Dispositivos finales (hosts), dispositivos intermediarios (switches, routers, Wi-Fi) y medios de transmisión (UTP, fibra, inalámbricos)."
+                        data-url="MaterialesR1.2.html">
+                        <div class="item-material__encabezado">
+                            <label class="etiqueta-completado">
+                                <input type="checkbox" class="check-completado-redes" data-id="mat-r1-2">
+                                <span>Completado</span>
+                            </label>
+                            <span class="etiqueta-tema">Tema 1.2</span>
+                        </div>
+                        <h4>1.2. Componentes de la red</h4>
+                        <p>Hosts, switches, routers, puntos Wi-Fi y medios de transmisión.</p>
+                        <div class="item-material__acciones">
+                            <button type="button" class="btn-secundario btn-vista-previa-redes">Vista previa</button>
+                            <a href="MaterialesR1.2.html" class="enlace-material">Abrir materiales →</a>
+                        </div>
+                    </article>
+                </div>
+
+                <p id="sin-coincidencias-redes" class="sin-coincidencias" hidden>
+                    No se encontraron temas de Redes que coincidan con tu búsqueda.
+                </p>
+            </section>
+
+            <aside class="panel-lateral" aria-label="Vista previa y comprobación">
+                <section class="tarjeta-panel">
+                    <h2>Vista previa del tema</h2>
+                    <div id="panel-vista-previa-redes" class="panel-vista-previa">
+                        <p>Selecciona <strong>Vista previa</strong> en cualquiera de los temas para ver su resumen y acceso directo.</p>
+                    </div>
+                </section>
+
+                <section class="tarjeta-panel">
+                    <h2>Repaso rápido de Redes</h2>
+                    <form id="form-quiz-redes">
+                        <fieldset class="pregunta-quiz">
+                            <legend>1. ¿Cómo viajan los datos en Internet?</legend>
+                            <label><input type="radio" name="r1" value="correcta"> Divididos en paquetes que viajan por rutas optimizadas.</label>
+                            <label><input type="radio" name="r1" value="incorrecta"> Como un bloque único sin segmentar.</label>
+                        </fieldset>
+
+                        <fieldset class="pregunta-quiz">
+                            <legend>2. ¿Qué dispositivo interconecta redes distintas?</legend>
+                            <label><input type="radio" name="r2" value="incorrecta"> Cable UTP.</label>
+                            <label><input type="radio" name="r2" value="correcta"> Router.</label>
+                        </fieldset>
+
+                        <fieldset class="pregunta-quiz">
+                            <legend>3. ¿Qué tendencia se impulsa con redes de alta velocidad?</legend>
+                            <label><input type="radio" name="r3" value="correcta"> Internet de las Cosas (IoT) y ciudades inteligentes.</label>
+                            <label><input type="radio" name="r3" value="incorrecta"> Eliminación de medios de transmisión.</label>
+                        </fieldset>
+
+                        <div class="acciones-quiz">
+                            <button type="submit" class="btn-accion">Calificar repaso</button>
+                            <button type="button" id="btn-limpiar-quiz-redes" class="btn-secundario">Limpiar</button>
+                        </div>
+                    </form>
+                    <p id="resultado-quiz-redes" class="resultado-quiz" aria-live="polite"></p>
+                </section>
+            </aside>
+        </div>
     </main>
 
-
-    <p><a href="../cursos.html">Volver a Cursos</a></p>    
-
+    <script src="JS/temas-redes.js"></script>
 </body>
 </html>
