@@ -752,3 +752,58 @@ form.form-auth legend {
  form.form-auth textarea {
     resize: vertical;
 }
+
+.acciones-banco {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.lista-preguntas {
+    max-height: 320px;
+    overflow-y: auto;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 8px;
+    background: #fff;
+}
+
+
+.pregunta {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    padding: 12px 10px;
+    border-bottom: 1px solid #eee;
+    cursor: pointer;
+}
+
+.pregunta:last-child { border-bottom: none; }
+.pregunta:hover { background: #f4f8f4; }
+.pregunta input { margin-top: 4px; flex-shrink: 0; }
+
+
+.pregunta span {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.pregunta small { color: #666; }
+
+.lista-preguntas .vacio {
+    text-align: center;
+    color: #777;
+    padding: 20px 0;
+}
+
+.contador-preguntas {
+    margin-top: 10px;
+    font-weight: 600;
+}
+
+.aviso-preguntas {
+    color: #b3261e;
+    font-weight: 500;
+}
