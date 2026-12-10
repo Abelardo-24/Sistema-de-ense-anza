@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Lista de Tareas</title>
     <link rel="stylesheet" href="lista_de_tareas.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 </head>
 <body>
     
@@ -27,6 +29,23 @@
         <a href="reportes_de_progreso.html">Reportes de Progreso</a>
     </nav>
    
+<!-- nuevo requerimiento agregado aqui -->
+
+<section class="panel-pendientes" aria-label="Lista de pendientes">
+  <h3>Mis pendientes</h3>
+
+  <div class="fila-agregar">
+    <input
+      type="text"
+      id="inputPendiente"
+      placeholder="Ej. Entregar reporte de Programación Web I"
+    />
+    <button type="button" id="btnAgregarPendiente">Agregar</button>
+  </div>
+
+  <p id="contadorPendientes" class="contador-pendientes">Pendientes: 0</p>
+  <ul id="listaPendientes" class="lista-pendientes"></ul>
+</section>
 
     <main class="main-container">
         <h1>Lista de Tareas Pendientes</h1>
@@ -289,5 +308,64 @@
         const mensajeFinal = document.getElementById("mensaje-vacio");
         if (mensajeFinal) mensajeFinal.remove();
     }
+    const inputPendiente = document.getElementById("inputPendiente");
+const btnAgregar = document.getElementById("btnAgregarPendiente");
+const listaPendientes = document.getElementById("listaPendientes");
+const contadorPendientes = document.getElementById("contadorPendientes");
+
+function actualizarContador() {
+  const totalPendientes = listaPendientes.querySelectorAll(
+    ".texto-pendiente:not(.completado)"
+  ).length;
+  contadorPendientes.textContent = "Pendientes: " + totalPendientes;
+}
+
+function agregarPendiente() {
+  const texto = inputPendiente.value.trim();
+  if (texto === "") return;
+
+  // Crear los elementos del DOM
+  const item = document.createElement("li");
+  item.className = "item-pendiente";
+
+  const spanTexto = document.createElement("span");
+  spanTexto.className = "texto-pendiente";
+  spanTexto.textContent = texto;
+
+  // Tachar o destachar al hacer clic en el texto
+  spanTexto.addEventListener("click", function () {
+    spanTexto.classList.toggle("completado");
+    actualizarContador();
+  });
+
+  const btnEliminar = document.createElement("button");
+  btnEliminar.type = "button";
+  btnEliminar.className = "btn-eliminar";
+  btnEliminar.textContent = "Eliminar";
+
+  // Borrar el elemento al hacer clic en Eliminar
+  btnEliminar.addEventListener("click", function () {
+    item.remove();
+    actualizarContador();
+  });
+
+  item.appendChild(spanTexto);
+  item.appendChild(btnEliminar);
+  listaPendientes.appendChild(item);
+
+  inputPendiente.value = "";
+  inputPendiente.focus();
+  actualizarContador();
+}
+
+// Eventos para agregar con el botón o presionando Enter
+btnAgregar.addEventListener("click", agregarPendiente);
+
+inputPendiente.addEventListener("keydown", function (evento) {
+  if (evento.key === "Enter") {
+    agregarPendiente();
+  }
+});
+
 </script>
 </html>

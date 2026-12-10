@@ -521,3 +521,128 @@ details button:active {
         padding: 12px;
     }
 }
+
+/* Contenedor principal de la lista */
+.panel-pendientes {
+  background-color: #ffffff;
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+  padding: 20px;
+  margin: 20px 0;
+  max-width: 550px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.panel-pendientes h3 {
+  margin-top: 0;
+  margin-bottom: 12px;
+  color: #1f2937;
+}
+
+/* Fila del input y botón con Flexbox */
+.fila-agregar {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.fila-agregar input {
+  flex: 1;
+  padding: 10px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.fila-agregar button {
+  padding: 10px 16px;
+  background-color: #2563eb;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.fila-agregar button:hover {
+  background-color: #1d4ed8;
+}
+
+.contador-pendientes {
+  font-size: 13px;
+  color: #6b7280;
+  margin: 8px 0 12px;
+}
+
+/* Lista y elementos individuales */
+.lista-pendientes {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.item-pendiente {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+}
+
+.texto-pendiente {
+  cursor: pointer;
+  flex: 1;
+  color: #1e293b;
+}
+
+/* Estado cuando el usuario tacha una tarea */
+.texto-pendiente.completado {
+  text-decoration: line-through;
+  color: #94a3b8;
+}
+
+.btn-eliminar {
+  background-color: #ef4444;
+  color: #ffffff;
+  border: none;
+  border-radius: 4px;
+  padding: 5px 10px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.btn-eliminar:hover {
+  background-color: #dc2626;
+}
+
+/* Diseño responsivo para celulares */
+@media (max-width: 600px) {
+  .panel-pendientes {
+    padding: 15px;
+    max-width: 100%;
+  }
+
+  .fila-agregar {
+    flex-direction: column;
+  }
+
+  .fila-agregar button {
+    width: 100%;
+    padding: 12px;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.tabla-responsiva {
+  width: 100%;
+  overflow-x: auto;
+}
