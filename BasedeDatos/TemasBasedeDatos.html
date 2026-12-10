@@ -2,9 +2,9 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Temas - Bases de Datos</title>
-    <!-- Se actualizó la ruta con ../ para subir un nivel de carpeta -->
-    <link rel="stylesheet" href="../CSS/personalizacion.css">
+    <link rel="stylesheet" href="../css/CSS/personalizacion.css">
 </head>
 <body>
     <header>
@@ -16,31 +16,108 @@
         </div>
     </header>
 
-    <nav>
+    <nav aria-label="Navegación principal">
         <span>Base de Datos</span>
-        <a href="../cursos.html">Cursos</a>
-        <a href="TemasBasedeDatos.html">Temas</a>
+        <a href="cursos.html">Cursos</a>
+        <a href="TemasBasedeDatos.html" aria-current="page">Temas</a>
     </nav>
 
-    <div class="contenedor-titulo">
-        <h2 class="titulo-seccion">Módulos de Estudio Disponibles</h2>
-    </div>
+    <main class="contenedor-temas">
+        <div class="contenedor-titulo">
+            <h2 class="titulo-seccion">Módulos de Estudio Disponibles</h2>
+            <p id="resumen-progreso" class="resumen-progreso">Progreso: 0 de 3 materiales completados</p>
+        </div>
 
-    <form id="Personalizacion">
-        <h3 style="color: var(--azul-oscuro); margin-top: 0;">Módulo 1: Fundamentos y Diseño</h3>
-        <p>
-            <a href="MaterialesB1,1.html" style="color: var(--verde-esmeralda); font-weight: 600; text-decoration: none;">1.1. Introducción y Sistemas de Bases de Datos (SGBD)</a>
-        </p>
-        <p>
-            <a href="MaterialesB1,2.html" style="color: var(--verde-esmeralda); font-weight: 600; text-decoration: none;">1.2. Modelado Entidad-Relación y Cardinalidades</a>
-        </p>
+        <section class="barra-controles" aria-label="Filtrar temas y materiales">
+            <label for="buscar-tema" class="sr-only">Buscar tema o material</label>
+            <input type="search" id="buscar-tema" placeholder="Buscar por tema, SQL, ER, SGBD...">
 
-        <h3 style="color: var(--azul-oscuro); margin-top: 20px;">Módulo 2: Consultas y Lenguaje SQL</h3>
-        <p>
-            <a href="MaterialesB1,3.html" style="color: var(--verde-esmeralda); font-weight: 600; text-decoration: none;">1.3. Lenguaje SQL, DDL/DML y Consultas JOIN</a>
-        </p>
-    </form>
+            <label for="filtro-modulo" class="sr-only">Filtrar por módulo</label>
+            <select id="filtro-modulo">
+                <option value="todos">Todos los módulos</option>
+                <option value="m1">Módulo 1: Fundamentos y Diseño</option>
+                <option value="m2">Módulo 2: Consultas y Lenguaje SQL</option>
+            </select>
+        </section>
 
-    <p style="margin-top: 30px;"><a href="../cursos.html" style="color: var(--unisierra-green); font-weight: bold; text-decoration: none;">← Volver a Cursos</a></p>
+        <div class="layout-temas">
+            <form id="Personalizacion" class="lista-modulos" aria-label="Temas y materiales">
+                <section class="bloque-modulo" data-modulo="m1">
+                    <h3 class="subtitulo-modulo">Módulo 1: Fundamentos y Diseño</h3>
+
+                    <article class="item-material" data-id="mat-1-1" data-titulo="1.1. Introducción y Sistemas de Bases de Datos (SGBD)" data-url="MaterialesB1,1.html" data-resumen="Conceptos base de datos, arquitectura de SGBD, ventajas frente a archivos planos y modelos de datos.">
+                        <div class="item-material__cabecera">
+                            <input type="checkbox" class="check-completado" data-id="mat-1-1" aria-label="Marcar 1.1 como completado">
+                            <a href="MaterialesB1,1.html" class="enlace-material">1.1. Introducción y Sistemas de Bases de Datos (SGBD)</a>
+                        </div>
+                        <button type="button" class="btn-vista-previa" data-id="mat-1-1">Vista previa</button>
+                    </article>
+
+                    <article class="item-material" data-id="mat-1-2" data-titulo="1.2. Modelado Entidad-Relación y Cardinalidades" data-url="MaterialesB1,2.html" data-resumen="Entidades, atributos, llaves primarias/foráneas y relaciones 1:1, 1:N y N:M en diagramas ER.">
+                        <div class="item-material__cabecera">
+                            <input type="checkbox" class="check-completado" data-id="mat-1-2" aria-label="Marcar 1.2 como completado">
+                            <a href="MaterialesB1,2.html" class="enlace-material">1.2. Modelado Entidad-Relación y Cardinalidades</a>
+                        </div>
+                        <button type="button" class="btn-vista-previa" data-id="mat-1-2">Vista previa</button>
+                    </article>
+                </section>
+
+                <section class="bloque-modulo" data-modulo="m2">
+                    <h3 class="subtitulo-modulo">Módulo 2: Consultas y Lenguaje SQL</h3>
+
+                    <article class="item-material" data-id="mat-1-3" data-titulo="1.3. Lenguaje SQL, DDL/DML y Consultas JOIN" data-url="MaterialesB1,3.html" data-resumen="Definición y manipulación de tablas (CREATE, INSERT, UPDATE, DELETE) y combinaciones INNER/LEFT JOIN.">
+                        <div class="item-material__cabecera">
+                            <input type="checkbox" class="check-completado" data-id="mat-1-3" aria-label="Marcar 1.3 como completado">
+                            <a href="MaterialesB1,3.html" class="enlace-material">1.3. Lenguaje SQL, DDL/DML y Consultas JOIN</a>
+                        </div>
+                        <button type="button" class="btn-vista-previa" data-id="mat-1-3">Vista previa</button>
+                    </article>
+                </section>
+
+                <p id="sin-coincidencias" class="sin-coincidencias" hidden>No se encontraron temas con ese filtro.</p>
+            </form>
+
+            <aside id="panel-vista-previa" class="panel-vista-previa" aria-live="polite">
+                <h3>Vista previa del material</h3>
+                <p>Selecciona <strong>“Vista previa”</strong> en cualquier tema para ver un resumen y acceder directo al archivo.</p>
+            </aside>
+        </div>
+
+        <section class="quiz-general-temas" aria-labelledby="titulo-quiz-general">
+            <h3 id="titulo-quiz-general">Evaluación General de los Materiales (Temas 1.1 – 1.3)</h3>
+            <p class="descripcion-quiz">Responde las siguientes preguntas basadas en los materiales de estudio para comprobar tu avance.</p>
+
+            <form id="form-quiz-temas">
+                <fieldset class="pregunta-quiz">
+                    <legend>1. (Tema 1.1) ¿Cuál es el rol principal de un SGBD como MySQL o PostgreSQL?</legend>
+                    <label><input type="radio" name="q1" value="correcta"> Actuar como intermediario para administrar, asegurar y respaldar la información.</label>
+                    <label><input type="radio" name="q1" value="incorrecta"> Sustituir el navegador web para ver páginas HTML.</label>
+                </fieldset>
+
+                <fieldset class="pregunta-quiz">
+                    <legend>2. (Tema 1.2) ¿Qué elementos forman parte del Modelo Entidad-Relación?</legend>
+                    <label><input type="radio" name="q2" value="correcta"> Entidades, atributos, claves primarias (PK), foráneas (FK) y cardinalidades (1:1, 1:N, M:N).</label>
+                    <label><input type="radio" name="q2" value="incorrecta"> Únicamente hojas de estilo CSS y selectores de color.</label>
+                </fieldset>
+
+                <fieldset class="pregunta-quiz">
+                    <legend>3. (Tema 1.3) ¿Qué diferencia principal existe entre DDL y DML en SQL?</legend>
+                    <label><input type="radio" name="q3" value="correcta"> DDL define o modifica la estructura (CREATE, ALTER, DROP) y DML manipula registros (SELECT, INSERT, UPDATE, DELETE).</label>
+                    <label><input type="radio" name="q3" value="incorrecta"> DDL sirve para consultas JOIN y DML para comprimir archivos.</label>
+                </fieldset>
+
+                <div class="acciones-quiz-temas">
+                    <button type="submit" class="btn-accion">Calificar quiz</button>
+                    <button type="button" id="btn-limpiar-quiz" class="btn-vista-previa">Limpiar respuestas</button>
+                </div>
+            </form>
+
+            <p id="resultado-quiz-temas" class="resultado-quiz" aria-live="polite"></p>
+        </section>
+
+        <p style="margin-top: 30px;"><a href="cursos.html" class="enlace-volver">← Volver a Cursos</a></p>
+    </main>
+
+    <script src="JS/temas-interactivos.js"></script>
 </body>
 </html>
