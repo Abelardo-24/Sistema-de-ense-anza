@@ -4,10 +4,10 @@
     --verde-esmeralda: #198754;
     --naranja: #fd7e14;
     --gris-claro: #e2e8f0;
-    
+
     /* Variables institucionales */
-    --unisierra-green: #006837;      
-    --unisierra-gold: #d4af37;       
+    --unisierra-green: #006837;
+    --unisierra-gold: #d4af37;
 }
 
 body {
@@ -26,7 +26,7 @@ header {
     color: white;
     padding: 1.2rem 2rem;
     border-bottom: 5px solid var(--unisierra-gold);
-    box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
     margin-bottom: 2rem;
     width: 100%;
     box-sizing: border-box;
@@ -50,13 +50,14 @@ header p {
 nav {
     background-color: var(--verde-esmeralda);
     width: 100%;
-    margin-top: -32px; 
+    margin-top: -32px;
     margin-bottom: 40px;
     padding: 15px 30px;
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: center;
-    gap: 20px;
+    gap: 16px;
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
     box-sizing: border-box;
 }
@@ -94,8 +95,10 @@ nav a:hover {
 
 .contenedor-titulo {
     width: 100%;
-    max-width: 600px;
-    margin-bottom: 10px;
+    max-width: 1040px;
+    padding: 0 16px;
+    box-sizing: border-box;
+    margin-bottom: 12px;
 }
 
 h2.titulo-seccion {
@@ -106,19 +109,21 @@ h2.titulo-seccion {
     border-bottom: 2px solid #cbd5e1;
 }
 
-form#Personalizacion, article {
+form#Personalizacion,
+article {
     background-color: #ffffff;
     width: 100%;
-    max-width: 600px;
-    padding: 30px;
+    max-width: 1040px;
+    padding: 28px;
     border-radius: 8px;
     box-shadow: 0 4px 12px rgba(44, 62, 80, 0.08);
     box-sizing: border-box;
     margin-top: 10px;
 }
 
-form p, article p {
-    margin-bottom: 20px;
+form p,
+article p {
+    margin-bottom: 18px;
     line-height: 1.6;
 }
 
@@ -129,6 +134,7 @@ label {
 }
 
 input[type="text"],
+input[type="search"],
 select {
     width: 100%;
     padding: 10px 12px;
@@ -158,4 +164,277 @@ select {
     left: 0;
     width: 100%;
     height: 100%;
+}
+
+.contenedor-temas,
+.contenedor-material {
+    width: 100%;
+    max-width: 1040px;
+    padding: 0 16px;
+    box-sizing: border-box;
+}
+
+.resumen-progreso {
+    margin-top: 0.5rem;
+    font-weight: 600;
+    color: var(--unisierra-green);
+}
+
+.barra-controles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 16px 0 20px;
+}
+
+.barra-controles input,
+.barra-controles select {
+    flex: 1 1 240px;
+    margin-top: 0;
+}
+
+.layout-temas {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    gap: 20px;
+    align-items: start;
+}
+
+.layout-temas form#Personalizacion {
+    margin-top: 0;
+}
+
+.subtitulo-modulo {
+    color: var(--azul-oscuro);
+    margin-top: 0;
+    margin-bottom: 10px;
+}
+
+.bloque-modulo + .bloque-modulo {
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid #e2e8f0;
+}
+
+.item-material {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 10px;
+    border-radius: 6px;
+    background-color: #f8fafc;
+    margin-bottom: 10px;
+}
+
+.item-material__cabecera {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.enlace-material {
+    color: var(--verde-esmeralda);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.enlace-material:hover {
+    text-decoration: underline;
+}
+
+.item-material.completado .enlace-material {
+    text-decoration: line-through;
+    opacity: 0.75;
+}
+
+.btn-vista-previa,
+.btn-accion {
+    padding: 8px 14px;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition: opacity 0.2s ease, background-color 0.2s ease;
+}
+
+.btn-vista-previa {
+    border: 1px solid var(--azul-oscuro);
+    background-color: transparent;
+    color: var(--azul-oscuro);
+    font-size: 0.875rem;
+    white-space: nowrap;
+}
+
+.btn-vista-previa:hover {
+    background-color: var(--azul-oscuro);
+    color: #ffffff;
+}
+
+.btn-accion {
+    background-color: var(--unisierra-green);
+    color: #ffffff;
+}
+
+.btn-accion:hover {
+    opacity: 0.92;
+}
+
+.panel-vista-previa {
+    background-color: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-top: 4px solid var(--unisierra-gold);
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 4px 12px rgba(44, 62, 80, 0.08);
+}
+
+.panel-vista-previa__enlace {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 8px 14px;
+    border-radius: 6px;
+    background-color: var(--verde-esmeralda);
+    color: #ffffff;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.barra-estado-tema {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-bottom: 14px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.badge-estado {
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    background-color: #fef3c7;
+    color: #92400e;
+}
+
+.badge-estado.completado {
+    background-color: #dcfce7;
+    color: #166534;
+}
+
+.quiz-rapido {
+    margin-top: 24px;
+    padding-top: 18px;
+    border-top: 1px solid #e2e8f0;
+}
+
+.pregunta-quiz {
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 14px;
+    margin-bottom: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.pregunta-quiz legend {
+    font-weight: 600;
+    padding: 0 6px;
+}
+
+.resultado-quiz {
+    margin-top: 12px;
+    font-weight: 600;
+}
+
+.quiz-general-temas {
+    background-color: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-top: 4px solid var(--unisierra-gold);
+    border-radius: 8px;
+    padding: 24px 28px;
+    margin-top: 24px;
+    box-shadow: 0 4px 12px rgba(44, 62, 80, 0.08);
+    box-sizing: border-box;
+}
+
+.quiz-general-temas h3 {
+    margin-top: 0;
+    margin-bottom: 6px;
+    color: var(--azul-oscuro);
+}
+
+.descripcion-quiz {
+    margin-top: 0;
+    margin-bottom: 16px;
+    color: var(--gris-medio);
+}
+
+.acciones-quiz-temas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+.enlace-volver {
+    color: var(--unisierra-green);
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+}
+
+@media (max-width: 820px) {
+    .layout-temas {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    header {
+        padding: 1rem;
+    }
+
+    header h1 {
+        font-size: 1.4rem;
+    }
+
+    nav {
+        margin-top: -24px;
+        padding: 12px 16px;
+        gap: 8px;
+    }
+
+    form#Personalizacion,
+    article,
+    .panel-vista-previa,
+    .quiz-general-temas {
+        padding: 18px;
+    }
+
+    .item-material {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .acciones-quiz-temas {
+        flex-direction: column;
+    }
+
+    .btn-vista-previa,
+    .btn-accion {
+        width: 100%;
+    }
 }
