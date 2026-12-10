@@ -19,193 +19,108 @@
     </nav>
 
     <main>
+        <article class="examen">
+            <form id="cuestionario">
+                <h2>Examen - Hardware</h2>
+                <p class="instrucciones">Selecciona una respuesta por pregunta. Necesitas 7 aciertos de 10 para aprobar.</p>
 
-        <article>
-            <section>
-                <form id="cuestionario">
-                    <h2>Examen - Hardware</h2>
-                    <h3>Preguntas</h3>
-                    <p>
-                        <strong>1. ¿Cuál es la diferencia principal entre el hardware y el software de una
-                            computadora?</strong><br>
-                        <label><input type="radio" name="p1" value="a"> El hardware son los programas y aplicaciones,
-                            mientras que
-                            el software son las piezas mecánicas.</label><br>
-                        <label><input type="radio" name="p1" value="b"> El hardware comprende los componentes físicos,
-                            mecánicos y
-                            electrónicos que se pueden tocar; el software es la parte lógica e intangible.</label><br>
-                        <label><input type="radio" name="p1" value="c"> El hardware solo incluye los componentes
-                            internos del
-                            gabinete y el software incluye los periféricos externos.</label><br>
-                        <label><input type="radio" name="p1" value="d"> No existe diferencia real, ambos términos se
-                            refieren al
-                            sistema operativo del equipo.</label>
-                    </p>
+                <div class="preguntas">
 
-                    <p>
-                        <strong>2. ¿Qué función cumplen la placa base (motherboard) y el procesador (CPU)
-                            respectivamente?</strong><br>
-                        <label><input type="radio" name="p2" value="a"> La placa base almacena archivos permanentemente
-                            y la CPU
-                            suministra energía eléctrica.</label><br>
-                        <label><input type="radio" name="p2" value="b"> La placa base proyecta imágenes en el monitor y
-                            la CPU
-                            enfría el gabinete.</label><br>
-                        <label><input type="radio" name="p2" value="c"> La placa base es el circuito impreso principal
-                            que conecta y
-                            coordina todos los componentes, y la CPU interpreta y ejecuta instrucciones mediante
-                            operaciones
-                            aritméticas y lógicas.</label><br>
-                        <label><input type="radio" name="p2" value="d"> La placa base traduce la señal de internet y la
-                            CPU guarda
-                            datos temporales que se borran al apagar el equipo.</label>
-                    </p>
+                    <fieldset class="pregunta">
+                        <legend><span class="num">1</span> ¿Cuál es la diferencia principal entre el hardware y el software de una computadora?</legend>
+                        <label class="opcion"><input type="radio" name="p1" value="a"> <span>El hardware son los programas y aplicaciones, mientras que el software son las piezas mecánicas.</span></label>
+                        <label class="opcion"><input type="radio" name="p1" value="b"> <span>El hardware comprende los componentes físicos, mecánicos y electrónicos que se pueden tocar; el software es la parte lógica e intangible.</span></label>
+                        <label class="opcion"><input type="radio" name="p1" value="c"> <span>El hardware solo incluye los componentes internos del gabinete y el software incluye los periféricos externos.</span></label>
+                        <label class="opcion"><input type="radio" name="p1" value="d"> <span>No existe diferencia real, ambos términos se refieren al sistema operativo del equipo.</span></label>
+                    </fieldset>
 
-                    <p>
-                        <strong>3. ¿Cuál de las siguientes afirmaciones describe correctamente la diferencia entre
-                            memoria RAM, HDD
-                            y SSD?</strong><br>
-                        <label><input type="radio" name="p3" value="a"> La RAM es rápida y volátil (se borra al apagar);
-                            el HDD usa
-                            platos magnéticos giratorios y el SSD usa chips de memoria flash sin piezas
-                            móviles.</label><br>
-                        <label><input type="radio" name="p3" value="b"> La RAM guarda archivos de forma permanente, el
-                            HDD usa
-                            memoria flash y el SSD es una memoria volátil.</label><br>
-                        <label><input type="radio" name="p3" value="c"> El HDD es más rápido y resistente a golpes que
-                            el SSD porque
-                            cuenta con platos magnéticos giratorios.</label><br>
-                        <label><input type="radio" name="p3" value="d"> Tanto la RAM como el SSD pierden toda su
-                            información cuando
-                            se apaga o reinicia la computadora.</label>
-                    </p>
+                    <fieldset class="pregunta">
+                        <legend><span class="num">2</span> ¿Qué función cumplen la placa base (motherboard) y el procesador (CPU) respectivamente?</legend>
+                        <label class="opcion"><input type="radio" name="p2" value="a"> <span>La placa base almacena archivos permanentemente y la CPU suministra energía eléctrica.</span></label>
+                        <label class="opcion"><input type="radio" name="p2" value="b"> <span>La placa base proyecta imágenes en el monitor y la CPU enfría el gabinete.</span></label>
+                        <label class="opcion"><input type="radio" name="p2" value="c"> <span>La placa base es el circuito impreso principal que conecta y coordina todos los componentes, y la CPU interpreta y ejecuta instrucciones mediante operaciones aritméticas y lógicas.</span></label>
+                        <label class="opcion"><input type="radio" name="p2" value="d"> <span>La placa base traduce la señal de internet y la CPU guarda datos temporales que se borran al apagar el equipo.</span></label>
+                    </fieldset>
 
-                    <p>
-                        <strong>4. ¿Qué componente se encarga de convertir la corriente alterna del tomacorriente en
-                            corriente
-                            continua regulada para alimentar los circuitos internos?</strong><br>
-                        <label><input type="radio" name="p4" value="a"> La tarjeta gráfica (GPU).</label><br>
-                        <label><input type="radio" name="p4" value="b"> El sistema de refrigeración líquida.</label><br>
-                        <label><input type="radio" name="p4" value="c"> La fuente de poder (PSU).</label><br>
-                        <label><input type="radio" name="p4" value="d"> La tarjeta de red (NIC).</label>
-                    </p>
+                    <fieldset class="pregunta">
+                        <legend><span class="num">3</span> ¿Cuál de las siguientes afirmaciones describe correctamente la diferencia entre memoria RAM, HDD y SSD?</legend>
+                        <label class="opcion"><input type="radio" name="p3" value="a"> <span>La RAM es rápida y volátil (se borra al apagar); el HDD usa platos magnéticos giratorios y el SSD usa chips de memoria flash sin piezas móviles.</span></label>
+                        <label class="opcion"><input type="radio" name="p3" value="b"> <span>La RAM guarda archivos de forma permanente, el HDD usa memoria flash y el SSD es una memoria volátil.</span></label>
+                        <label class="opcion"><input type="radio" name="p3" value="c"> <span>El HDD es más rápido y resistente a golpes que el SSD porque cuenta con platos magnéticos giratorios.</span></label>
+                        <label class="opcion"><input type="radio" name="p3" value="d"> <span>Tanto la RAM como el SSD pierden toda su información cuando se apaga o reinicia la computadora.</span></label>
+                    </fieldset>
 
-                    <p>
-                        <strong>5. ¿Cuál de los siguientes grupos está formado únicamente por dispositivos de
-                            entrada?</strong><br>
-                        <label><input type="radio" name="p5" value="a"> Monitor, impresora, bocinas y
-                            audífonos.</label><br>
-                        <label><input type="radio" name="p5" value="b"> Teclado, ratón (mouse), escáner, cámara web y
-                            micrófono.</label><br>
-                        <label><input type="radio" name="p5" value="c"> Teclado, monitor, impresora y
-                            micrófono.</label><br>
-                        <label><input type="radio" name="p5" value="d"> Escáner, bocinas, panel táctil y
-                            audífonos.</label>
-                    </p>
+                    <fieldset class="pregunta">
+                        <legend><span class="num">4</span> ¿Qué componente se encarga de convertir la corriente alterna del tomacorriente en corriente continua regulada para alimentar los circuitos internos?</legend>
+                        <label class="opcion"><input type="radio" name="p4" value="a"> <span>La tarjeta gráfica (GPU).</span></label>
+                        <label class="opcion"><input type="radio" name="p4" value="b"> <span>El sistema de refrigeración líquida.</span></label>
+                        <label class="opcion"><input type="radio" name="p4" value="c"> <span>La fuente de poder (PSU).</span></label>
+                        <label class="opcion"><input type="radio" name="p4" value="d"> <span>La tarjeta de red (NIC).</span></label>
+                    </fieldset>
 
-                    <p>
-                        <strong>6. ¿Qué tienen en común un monitor (LCD, LED u OLED), una impresora y unas
-                            bocinas?</strong><br>
-                        <label><input type="radio" name="p6" value="a"> Todos son dispositivos de almacenamiento
-                            secundario.</label><br>
-                        <label><input type="radio" name="p6" value="b"> Todos son dispositivos de entrada para capturar
-                            datos del
-                            usuario.</label><br>
-                        <label><input type="radio" name="p6" value="c"> Todos son dispositivos de salida que presentan
-                            los
-                            resultados de la información procesada.</label><br>
-                        <label><input type="radio" name="p6" value="d"> Todos sirven exclusivamente para conectar la
-                            computadora a
-                            una red Wi-Fi.</label>
-                    </p>
+                    <fieldset class="pregunta">
+                        <legend><span class="num">5</span> ¿Cuál de los siguientes grupos está formado únicamente por dispositivos de entrada?</legend>
+                        <label class="opcion"><input type="radio" name="p5" value="a"> <span>Monitor, impresora, bocinas y audífonos.</span></label>
+                        <label class="opcion"><input type="radio" name="p5" value="b"> <span>Teclado, ratón (mouse), escáner, cámara web y micrófono.</span></label>
+                        <label class="opcion"><input type="radio" name="p5" value="c"> <span>Teclado, monitor, impresora y micrófono.</span></label>
+                        <label class="opcion"><input type="radio" name="p5" value="d"> <span>Escáner, bocinas, panel táctil y audífonos.</span></label>
+                    </fieldset>
 
-                    <p>
-                        <strong>7. Respecto a los dispositivos de entrada/salida y red, ¿cuál es la función específica
-                            del módem
-                            frente al router?</strong><br>
-                        <label><input type="radio" name="p7" value="a"> El módem traduce la señal del proveedor de
-                            internet,
-                            mientras que el router distribuye la conexión entre los distintos dispositivos.</label><br>
-                        <label><input type="radio" name="p7" value="b"> El módem solo funciona con memorias USB y el
-                            router solo con
-                            pantallas táctiles.</label><br>
-                        <label><input type="radio" name="p7" value="c"> El router traduce la señal del proveedor de
-                            internet y el
-                            módem se instala dentro de la CPU.</label><br>
-                        <label><input type="radio" name="p7" value="d"> Ambos cumplen exactamente la misma función que
-                            una tarjeta
-                            gráfica dedicada.</label>
-                    </p>
+                    <fieldset class="pregunta">
+                        <legend><span class="num">6</span> ¿Qué tienen en común un monitor (LCD, LED u OLED), una impresora y unas bocinas?</legend>
+                        <label class="opcion"><input type="radio" name="p6" value="a"> <span>Todos son dispositivos de almacenamiento secundario.</span></label>
+                        <label class="opcion"><input type="radio" name="p6" value="b"> <span>Todos son dispositivos de entrada para capturar datos del usuario.</span></label>
+                        <label class="opcion"><input type="radio" name="p6" value="c"> <span>Todos son dispositivos de salida que presentan los resultados de la información procesada.</span></label>
+                        <label class="opcion"><input type="radio" name="p6" value="d"> <span>Todos sirven exclusivamente para conectar la computadora a una red Wi-Fi.</span></label>
+                    </fieldset>
 
-                    <p>
-                        <strong>8. ¿Qué característica distingue principalmente a los dispositivos móviles (smartphones
-                            y tablets)
-                            frente a una PC de escritorio?</strong><br>
-                        <label><input type="radio" name="p8" value="a"> Permiten cambiar fácilmente la fuente de poder,
-                            la placa
-                            base y el sistema de refrigeración líquida.</label><br>
-                        <label><input type="radio" name="p8" value="b"> Utilizan arquitecturas de bajo consumo con chips
-                            altamente
-                            integrados (SoC) y componentes soldados.</label><br>
-                        <label><input type="radio" name="p8" value="c"> Tienen mejor flujo de aire interno y están
-                            diseñados para
-                            permanecer en una ubicación fija.</label><br>
-                        <label><input type="radio" name="p8" value="d"> Siempre utilizan discos duros mecánicos (HDD) de
-                            gran tamaño
-                            para ahorrar batería.</label>
-                    </p>
+                    <fieldset class="pregunta">
+                        <legend><span class="num">7</span> Respecto a los dispositivos de entrada/salida y red, ¿cuál es la función específica del módem frente al router?</legend>
+                        <label class="opcion"><input type="radio" name="p7" value="a"> <span>El módem traduce la señal del proveedor de internet, mientras que el router distribuye la conexión entre los distintos dispositivos.</span></label>
+                        <label class="opcion"><input type="radio" name="p7" value="b"> <span>El módem solo funciona con memorias USB y el router solo con pantallas táctiles.</span></label>
+                        <label class="opcion"><input type="radio" name="p7" value="c"> <span>El router traduce la señal del proveedor de internet y el módem se instala dentro de la CPU.</span></label>
+                        <label class="opcion"><input type="radio" name="p7" value="d"> <span>Ambos cumplen exactamente la misma función que una tarjeta gráfica dedicada.</span></label>
+                    </fieldset>
 
-                    <p>
-                        <strong>9. Antes de abrir una computadora y manipular piezas internas, ¿qué normas de seguridad
-                            debes
-                            seguir?</strong><br>
-                        <label><input type="radio" name="p9" value="a"> Mantener el cable conectado para probar si
-                            funciona y
-                            sujetar las memorias por sus contactos metálicos.</label><br>
-                        <label><input type="radio" name="p9" value="b"> Desconectar el cable de corriente, presionar el
-                            botón de
-                            encendido unos segundos para descargar energía residual, protegerse contra estática (ESD) y
-                            sujetar los
-                            componentes por los bordes.</label><br>
-                        <label><input type="radio" name="p9" value="c"> Trabajar sobre una alfombra para evitar que se
-                            rayen las
-                            piezas y limpiar los circuitos con agua.</label><br>
-                        <label><input type="radio" name="p9" value="d"> Solo apagar el monitor, ya que el gabinete no
-                            almacena
-                            ningún tipo de energía residual.</label>
-                    </p>
+                    <fieldset class="pregunta">
+                        <legend><span class="num">8</span> ¿Qué característica distingue principalmente a los dispositivos móviles (smartphones y tablets) frente a una PC de escritorio?</legend>
+                        <label class="opcion"><input type="radio" name="p8" value="a"> <span>Permiten cambiar fácilmente la fuente de poder, la placa base y el sistema de refrigeración líquida.</span></label>
+                        <label class="opcion"><input type="radio" name="p8" value="b"> <span>Utilizan arquitecturas de bajo consumo con chips altamente integrados (SoC) y componentes soldados.</span></label>
+                        <label class="opcion"><input type="radio" name="p8" value="c"> <span>Tienen mejor flujo de aire interno y están diseñados para permanecer en una ubicación fija.</span></label>
+                        <label class="opcion"><input type="radio" name="p8" value="d"> <span>Siempre utilizan discos duros mecánicos (HDD) de gran tamaño para ahorrar batería.</span></label>
+                    </fieldset>
 
-                    <p>
-                        <strong>10. ¿Cuál es una práctica correcta durante el mantenimiento preventivo básico de una
-                            computadora?</strong><br>
-                        <label><input type="radio" name="p10" value="a"> Aplicar aire comprimido en ráfagas cortas
-                            sosteniendo las
-                            aspas de los ventiladores para evitar que giren bruscamente, usar paño de microfibra en la
-                            pantalla y
-                            renovar la pasta térmica cuando sea necesario.</label><br>
-                        <label><input type="radio" name="p10" value="b"> Hacer girar los ventiladores a máxima velocidad
-                            con el aire
-                            comprimido para que se limpien más rápido.</label><br>
-                        <label><input type="radio" name="p10" value="c"> Dejar los cables sueltos frente a los
-                            ventiladores y
-                            limpiar la pantalla con papel abrasivo.</label><br>
-                        <label><input type="radio" name="p10" value="d"> Retirar la pasta térmica del procesador y no
-                            volver a
-                            colocarla para evitar suciedad.</label>
-                    </p>
+                    <fieldset class="pregunta">
+                        <legend><span class="num">9</span> Antes de abrir una computadora y manipular piezas internas, ¿qué normas de seguridad debes seguir?</legend>
+                        <label class="opcion"><input type="radio" name="p9" value="a"> <span>Mantener el cable conectado para probar si funciona y sujetar las memorias por sus contactos metálicos.</span></label>
+                        <label class="opcion"><input type="radio" name="p9" value="b"> <span>Desconectar el cable de corriente, presionar el botón de encendido unos segundos para descargar energía residual, protegerse contra estática (ESD) y sujetar los componentes por los bordes.</span></label>
+                        <label class="opcion"><input type="radio" name="p9" value="c"> <span>Trabajar sobre una alfombra para evitar que se rayen las piezas y limpiar los circuitos con agua.</span></label>
+                        <label class="opcion"><input type="radio" name="p9" value="d"> <span>Solo apagar el monitor, ya que el gabinete no almacena ningún tipo de energía residual.</span></label>
+                    </fieldset>
 
-                    <button type="button" onclick="calificar()">Enviar</button>
-                    <button type="reset">Borrar respuestas</button>
+                    <fieldset class="pregunta">
+                        <legend><span class="num">10</span> ¿Cuál es una práctica correcta durante el mantenimiento preventivo básico de una computadora?</legend>
+                        <label class="opcion"><input type="radio" name="p10" value="a"> <span>Aplicar aire comprimido en ráfagas cortas sosteniendo las aspas de los ventiladores para evitar que giren bruscamente, usar paño de microfibra en la pantalla y renovar la pasta térmica cuando sea necesario.</span></label>
+                        <label class="opcion"><input type="radio" name="p10" value="b"> <span>Hacer girar los ventiladores a máxima velocidad con el aire comprimido para que se limpien más rápido.</span></label>
+                        <label class="opcion"><input type="radio" name="p10" value="c"> <span>Dejar los cables sueltos frente a los ventiladores y limpiar la pantalla con papel abrasivo.</span></label>
+                        <label class="opcion"><input type="radio" name="p10" value="d"> <span>Retirar la pasta térmica del procesador y no volver a colocarla para evitar suciedad.</span></label>
+                    </fieldset>
 
-                </form>
+                </div>
 
-                <p id="resultado"></p>
-            </section>
+                <div class="acciones">
+                    <button type="button" class="btn btn-primario" onclick="calificar()">Enviar</button>
+                    <button type="reset" class="btn btn-secundario" onclick="limpiarResultado()">Borrar respuestas</button>
+                </div>
+            </form>
+
+            <p id="resultado" role="status" aria-live="polite"></p>
         </article>
-
-
     </main>
 
+    <footer>
+        <a href="TemasH.html">Volver a Temas</a>
+    </footer>
 
     <script>
         var correctas = {
@@ -215,6 +130,7 @@
 
         function calificar() {
             var form = document.getElementById("cuestionario");
+            var resultado = document.getElementById("resultado");
             var aciertos = 0;
             var total = 10;
 
@@ -227,10 +143,21 @@
             }
 
             if (aciertos >= 7) {
-                document.getElementById("resultado").textContent = "Obtuviste " + aciertos + " de " + total + " respuestas correctas. Has Aprobado";
+                resultado.textContent = "Obtuviste " + aciertos + " de " + total + " respuestas correctas. Has Aprobado";
+                resultado.className = "aprobado";
             } else {
-                document.getElementById("resultado").textContent = "Obtuviste " + aciertos + " de " + total + " respuestas correctas. Has Reprobado";
+                resultado.textContent = "Obtuviste " + aciertos + " de " + total + " respuestas correctas. Has Reprobado";
+                resultado.className = "reprobado";
             }
+
+            /* En celular el resultado queda abajo: lo llevamos a la vista */
+            resultado.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+
+        function limpiarResultado() {
+            var resultado = document.getElementById("resultado");
+            resultado.textContent = "";
+            resultado.className = "";
         }
     </script>
 
